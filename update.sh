@@ -35,3 +35,9 @@ done
 
 echo "  << [update.sh] All containers up to date =="
 
+# Reboot system
+if [ $# -eq 1 -a "$1" = "-r" ]; then
+	echo "  == Rebooting system >>"
+	(sudo systemctl reboot)
+fi
+

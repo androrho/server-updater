@@ -3,6 +3,12 @@
 docker_configs="/srv/docker/config"
 docker_update="docker compose pull &&"
 
+# Update pihole
+echo "  == [update.sh] Pi-hole is being updated >>"
+(sudo pihole -up)
+echo "  << [update.sh] Pi-hole is upgraded =="
+
+
 # Update docker containers
 if [ ! -e "$docker_configs" ]; then
         echo "Docker config path does not exixst"

@@ -11,29 +11,22 @@ echo "  << [update.sh] Pi-hole is upgraded =="
 
 # Update docker containers
 if [ ! -e "$docker_configs" ]; then
-        echo "Docker config path does not exixst"
-        echo "Exiting..."
+        echo "  == [update.sh] Docker config path does not exixst. >>"
+        echo "  << Exiting... =="
         exit 1
 fi
 
-echo "  ***Begining update***"
-echo ""
+echo "  == [update.sh] Begining update >>"
 
 for config in "$docker_configs"/*; do
         if [ -d "$config" ]; then
                 if [ -f "$config/docker-compose.yml" ]; then
-                        echo "============================================================================"
-                        echo "  **Updating $config**"
-                        echo "============================================================================"
+                        echo "  >> [update.sh] Updating $config >>"
                         (cd "$config" && docker compose pull && docker compose up -d)
-                        echo ""
-                        echo "  **Updated succesfully**"
-                        echo ""
-                        echo ""
+                        echo "  >> [update.sh] Updated succesfully >>"
                 fi
         fi
 done
 
-echo ""
-echo "  ***All containers up to date***"
+echo "  << [update.sh] All containers up to date =="
 

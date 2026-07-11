@@ -3,6 +3,11 @@
 docker_configs="/srv/docker/config"
 docker_update="docker compose pull &&"
 
+# Update system
+echo "  == [update.sh] Base system is being updated >>"
+(sudo dnf update --refresh -y)
+echo "  << [update.sh] Base system is upgraded =="
+
 # Update pihole
 echo "  == [update.sh] Pi-hole is being updated >>"
 (sudo pihole -up)
